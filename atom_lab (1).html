@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر افتراضي: اكتشف أسرار الذرة | مختبر فؤاد التعليمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#131c30;
+    --navy:#1B2640;
+    --navy-card:#22315490;
+    --navy-card-solid:#233256;
+    --teal:#14c8a8;
+    --teal-glow:#14c8a855;
+    --coral:#ff6b4a;
+    --electron-blue:#7fd9e8;
+    --ink:#eaf2f2;
+    --ink-dim:#aab7cf;
+    --border:#33456f;
+    --danger:#ff6b6b;
+    --success:#3ddc97;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, #1f2f52 0%, transparent 60%),
+      radial-gradient(ellipse 700px 600px at 100% 20%, #17233e 0%, transparent 55%),
+      var(--navy-deep);
+    color:var(--ink);
+    font-family:'Cairo',sans-serif;
+    min-height:100vh;
+    line-height:1.75;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;}
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px;
+    padding:10px 18px;
+    background:#131c30cc;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .home-link{
+    display:flex; align-items:center; gap:8px;
+    background:var(--navy-card-solid);
+    border:1.5px solid var(--teal);
+    color:var(--teal);
+    padding:9px 16px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:.92rem;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:.2s;
+    box-shadow:0 0 0 0 var(--teal-glow);
+  }
+  .home-link:hover{
+    background:var(--teal); color:var(--navy-deep);
+    box-shadow:0 0 22px var(--teal-glow);
+    transform:translateY(-1px);
+  }
+  .home-link svg{width:18px;height:18px;flex-shrink:0;}
+
+  .xp-pill{
+    display:flex; align-items:center; gap:8px;
+    background:var(--navy-card-solid);
+    border:1px solid var(--border);
+    padding:8px 16px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:.88rem;
+    color:var(--electron-blue);
+  }
+  .xp-pill .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--coral);
+    box-shadow:0 0 8px var(--coral);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:64px 20px 54px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .orbit-wrap{
+    position:relative;
+    width:210px; height:210px;
+    margin:0 auto 18px;
+  }
+  .nucleus{
+    position:absolute; top:50%; left:50%;
+    width:38px; height:38px;
+    margin:-19px 0 0 -19px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffb199, var(--coral) 60%, #c8492f 100%);
+    box-shadow:0 0 30px 6px #ff6b4a66;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.12);}
+  }
+  .ring{
+    position:absolute; top:50%; left:50%;
+    border:1.5px dashed #3d517f;
+    border-radius:50%;
+    transform-origin:center;
+  }
+  .ring1{width:100px;height:100px;margin:-50px 0 0 -50px; animation:spin 6s linear infinite;}
+  .ring2{width:150px;height:150px;margin:-75px 0 0 -75px; animation:spin 10s linear infinite reverse;}
+  .ring3{width:200px;height:200px;margin:-100px 0 0 -100px; animation:spin 15s linear infinite;}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .electron{
+    position:absolute; top:-5px; left:50%;
+    width:10px; height:10px; margin-left:-5px;
+    border-radius:50%;
+    background:var(--electron-blue);
+    box-shadow:0 0 10px 3px #7fd9e888;
+  }
+
+  .hero h1{
+    font-size:clamp(1.7rem,4vw,2.6rem);
+    font-weight:900;
+    margin:0 0 10px;
+    background:linear-gradient(90deg,#eaf2f2,#7fd9e8);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p{
+    max-width:640px;
+    margin:0 auto;
+    color:var(--ink-dim);
+    font-size:1.02rem;
+  }
+  .eyebrow{
+    display:inline-block;
+    color:var(--teal);
+    font-weight:700;
+    letter-spacing:.5px;
+    font-size:.85rem;
+    margin-bottom:10px;
+  }
+
+  /* ===== SHELL PROGRESS (signature nav) ===== */
+  .shell-progress{
+    display:flex; align-items:center; justify-content:center;
+    gap:0; max-width:720px; margin:36px auto 0; padding:0 20px;
+  }
+  .shell-step{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    flex:1; position:relative; cursor:pointer;
+    background:none; border:none; color:inherit; font-family:inherit;
+  }
+  .shell-step .orb{
+    width:46px; height:46px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem;
+    background:var(--navy-card-solid);
+    border:2px solid var(--border);
+    transition:.25s;
+    z-index:2;
+  }
+  .shell-step.active .orb{
+    border-color:var(--teal);
+    box-shadow:0 0 0 6px var(--teal-glow);
+  }
+  .shell-step.done .orb{
+    background:var(--teal); border-color:var(--teal); color:var(--navy-deep);
+  }
+  .shell-step small{font-size:.78rem; color:var(--ink-dim); font-weight:700;}
+  .shell-step.active small{color:var(--teal);}
+  .shell-line{
+    position:absolute; top:23px; height:2px;
+    background:var(--border);
+    right:50%; left:-50%; z-index:1;
+  }
+  .shell-step:first-child .shell-line{display:none;}
+  .shell-step.done .shell-line, .shell-step.active .shell-line{background:var(--teal);}
+
+  /* ===== SECTIONS ===== */
+  main{max-width:920px; margin:0 auto; padding:20px 18px 90px;}
+  section.stage{
+    display:none;
+    animation:fadeIn .5s ease;
+  }
+  section.stage.visible{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  .stage-head{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:22px;
+  }
+  .stage-head .badge{
+    font-size:1.6rem;
+    width:52px;height:52px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:14px;
+    background:var(--navy-card-solid);
+    border:1px solid var(--border);
+    flex-shrink:0;
+  }
+  .stage-head h2{margin:0; font-size:1.4rem; font-weight:800;}
+  .stage-head span{display:block; color:var(--teal); font-size:.85rem; font-weight:700;}
+
+  .card{
+    background:var(--navy-card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+    margin-bottom:18px;
+    backdrop-filter:blur(6px);
+  }
+
+  .card h3{margin-top:0; font-size:1.08rem; color:var(--electron-blue);}
+
+  .sim-frame-wrap{
+    position:relative; width:100%;
+    padding-top:66%;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    background:#0d1424;
+    margin-bottom:16px;
+  }
+  .sim-frame-wrap iframe{
+    position:absolute; inset:0; width:100%; height:100%; border:0;
+  }
+
+  ol.steps, ul.steps{margin:0; padding-inline-start:22px;}
+  ol.steps li, ul.steps li{margin-bottom:8px;}
+
+  .target-box{
+    display:flex; gap:14px; flex-wrap:wrap;
+    justify-content:center;
+    margin:16px 0;
+  }
+  .target-chip{
+    background:#0d1424;
+    border:1.5px solid var(--border);
+    border-radius:14px;
+    padding:14px 20px;
+    text-align:center;
+    min-width:110px;
+  }
+  .target-chip .n{font-size:1.6rem; font-weight:900;}
+  .target-chip.p .n{color:var(--coral);}
+  .target-chip.n .n{color:var(--electron-blue);}
+  .target-chip.e .n{color:var(--teal);}
+  .target-chip small{color:var(--ink-dim); font-weight:700; font-size:.78rem;}
+
+  label{display:block; font-weight:700; margin-bottom:8px; color:var(--ink);}
+  input[type=text], textarea, select{
+    width:100%;
+    background:#0d1424;
+    border:1.5px solid var(--border);
+    color:var(--ink);
+    border-radius:10px;
+    padding:11px 14px;
+    font-family:'Cairo',sans-serif;
+    font-size:.98rem;
+    resize:vertical;
+  }
+  input[type=text]:focus, textarea:focus, select:focus{
+    outline:none; border-color:var(--teal); box-shadow:0 0 0 3px var(--teal-glow);
+  }
+  .field{margin-bottom:16px;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--teal); color:var(--navy-deep);
+    border:none; border-radius:100px;
+    padding:12px 26px;
+    font-family:'Cairo',sans-serif;
+    font-weight:800; font-size:.96rem;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 8px 20px var(--teal-glow);}
+  .btn:focus-visible{outline:3px solid var(--electron-blue); outline-offset:2px;}
+  .btn.secondary{
+    background:transparent; color:var(--ink); border:1.5px solid var(--border);
+  }
+  .btn.secondary:hover{border-color:var(--teal); color:var(--teal); box-shadow:none;}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none;}
+
+  .btn-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;}
+
+  .feedback{
+    margin-top:14px; padding:14px 16px; border-radius:12px;
+    font-weight:700; font-size:.94rem; display:none;
+  }
+  .feedback.show{display:block; animation:fadeIn .35s ease;}
+  .feedback.ok{background:#3ddc9722; border:1px solid var(--success); color:var(--success);}
+  .feedback.bad{background:#ff6b6b22; border:1px solid var(--danger); color:var(--danger);}
+
+  .mcq{display:flex; flex-direction:column; gap:10px; margin:14px 0;}
+  .mcq label{
+    display:flex; align-items:center; gap:10px;
+    background:#0d1424; border:1.5px solid var(--border);
+    border-radius:12px; padding:12px 16px; font-weight:600;
+    cursor:pointer; margin:0; transition:.2s;
+  }
+  .mcq label:hover{border-color:var(--teal);}
+  .mcq input{accent-color:var(--teal); width:18px; height:18px; flex-shrink:0;}
+
+  .assistant-box{
+    border:1.5px dashed var(--electron-blue);
+    background:#7fd9e811;
+    border-radius:14px;
+    padding:18px;
+  }
+  .assistant-box h3{color:var(--electron-blue); display:flex; align-items:center; gap:8px; margin-top:0;}
+  .prompt-copy{
+    background:#0d1424; border:1px solid var(--border); border-radius:10px;
+    padding:12px 14px; font-size:.9rem; color:var(--ink-dim);
+    margin:10px 0; position:relative;
+  }
+
+  footer{
+    text-align:center; padding:30px 20px 50px;
+    color:var(--ink-dim); font-size:.85rem;
+  }
+  footer .mark{color:var(--teal); font-weight:800;}
+
+  .badge-earned{
+    display:inline-flex; align-items:center; gap:6px;
+    background:#14c8a822; border:1px solid var(--teal); color:var(--teal);
+    padding:5px 12px; border-radius:100px; font-size:.8rem; font-weight:700;
+    margin-inline-start:8px;
+  }
+
+  @media (max-width:560px){
+    .shell-step small{display:none;}
+    .hero{padding:44px 14px 40px;}
+    .card{padding:16px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .nucleus, .ring1, .ring2, .ring3{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home-link" href="https://sites.google.com/view/fouadedulab/student/grade9/firstterm/unit1/lesson1" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    العودة إلى صفحة الدرس
+  </a>
+  <div class="xp-pill"><span class="dot"></span><span id="xpDisplay">0 XP</span></div>
+</div>
+
+<div class="hero">
+  <span class="eyebrow">مختبر فؤاد التعليمي · الوحدة 1 – الدرس 1</span>
+  <div class="orbit-wrap" aria-hidden="true">
+    <div class="ring ring3"></div>
+    <div class="ring ring2"><div class="electron"></div></div>
+    <div class="ring ring1"><div class="electron"></div></div>
+    <div class="nucleus"></div>
+  </div>
+  <h1>مختبر افتراضي: اكتشف أسرار الذرة</h1>
+  <p>استكشف بنفسك كيف تحدد البروتونات والنيوترونات والإلكترونات هوية العنصر، عبر ثلاث مراحل تفاعلية.</p>
+
+  <div class="shell-progress" id="shellProgress">
+    <button class="shell-step active" data-stage="1"><span class="shell-line"></span><span class="orb">🔎</span><small>استكشف</small></button>
+    <button class="shell-step" data-stage="2"><span class="shell-line"></span><span class="orb">🔍</span><small>حقّق</small></button>
+    <button class="shell-step" data-stage="3"><span class="shell-line"></span><span class="orb">🔴</span><small>تحدٍ</small></button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ================= STAGE 1 ================= -->
+  <section class="stage visible" id="stage1">
+    <div class="stage-head">
+      <div class="badge">🔎</div>
+      <div><span>المرحلة الأولى</span><h2>استكشف</h2></div>
+    </div>
+
+    <div class="card">
+      <h3>المحاكاة: بناء الذرة</h3>
+      <p>استخدم المحاكاة أدناه لبناء الذرة المطلوبة. اسحب البروتونات والنيوترونات والإلكترونات إلى مكانها الصحيح.</p>
+      <div class="sim-frame-wrap">
+        <iframe src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html"
+                title="محاكاة بناء الذرة PhET" allow="fullscreen" loading="lazy"></iframe>
+      </div>
+
+      <h3>ابنِ الذرة التالية:</h3>
+      <div class="target-box">
+        <div class="target-chip p"><div class="n">6</div><small>بروتونات</small></div>
+        <div class="target-chip n"><div class="n">6</div><small>نيوترونات</small></div>
+        <div class="target-chip e"><div class="n">6</div><small>إلكترونات</small></div>
+      </div>
+
+      <div class="field">
+        <label for="q1">ما العنصر الذي حصلت عليه؟</label>
+        <input type="text" id="q1" placeholder="اكتب اسم العنصر هنا...">
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="checkQ1()">تحقق من إجابتي</button>
+      </div>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="btn-row">
+      <div></div>
+      <button class="btn" id="next1" onclick="goStage(2)" disabled>التالي: حقّق ⬅</button>
+    </div>
+  </section>
+
+  <!-- ================= STAGE 2 ================= -->
+  <section class="stage" id="stage2">
+    <div class="stage-head">
+      <div class="badge">🔍</div>
+      <div><span>المرحلة الثانية</span><h2>حقّق</h2></div>
+    </div>
+
+    <div class="card">
+      <h3>المحاكاة: بناء الذرة</h3>
+      <div class="sim-frame-wrap">
+        <iframe src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html"
+                title="محاكاة بناء الذرة PhET" allow="fullscreen" loading="lazy"></iframe>
+      </div>
+      <h3>جرّب في المحاكاة ذاتها:</h3>
+      <ol class="steps">
+        <li>غيّر عدد <b>البروتونات</b> إلى <b>7</b> (مع إبقاء النيوترونات والإلكترونات كما هي).</li>
+        <li>سجّل ملاحظتك: ماذا حدث للعنصر؟</li>
+      </ol>
+      <div class="field">
+        <label for="q2a">ماذا حدث للعنصر عندما غيّرت البروتونات إلى 7؟</label>
+        <textarea id="q2a" rows="2" placeholder="اكتب ملاحظتك..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>الخطوة التالية:</h3>
+      <ol class="steps" start="3">
+        <li>أعد البروتونات إلى <b>6</b>، ثم غيّر <b>النيوترونات</b> إلى <b>8</b>.</li>
+        <li>لاحظ: هل تغيّر العنصر هذه المرة؟</li>
+      </ol>
+      <div class="field">
+        <label>هل تغيّر العنصر عندما غيّرت عدد النيوترونات فقط؟</label>
+        <div class="mcq">
+          <label><input type="radio" name="q2b" value="yes"> نعم، تغيّر العنصر</label>
+          <label><input type="radio" name="q2b" value="no"> لا، بقي العنصر نفسه (تغيّرت فقط كتلته/نظيره)</label>
+        </div>
+      </div>
+      <button class="btn" onclick="checkQ2b()">تحقق</button>
+      <div class="feedback" id="fb2b"></div>
+    </div>
+
+    <div class="card">
+      <h3>سؤال التفكير</h3>
+      <div class="field">
+        <label>أي الجسيمات يحدد هوية العنصر؟ ولماذا؟</label>
+        <div class="mcq">
+          <label><input type="radio" name="q2c" value="p"> البروتونات</label>
+          <label><input type="radio" name="q2c" value="n"> النيوترونات</label>
+          <label><input type="radio" name="q2c" value="e"> الإلكترونات</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="q2why">فسّر إجابتك بجملة واحدة:</label>
+        <textarea id="q2why" rows="2" placeholder="لأن..."></textarea>
+      </div>
+      <button class="btn" onclick="checkQ2c()">تحقق من إجابتي</button>
+      <div class="feedback" id="fb2c"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn secondary" onclick="goStage(1)">➡ السابق</button>
+      <button class="btn" id="next2" onclick="goStage(3)" disabled>التالي: تحدٍ ⬅</button>
+    </div>
+  </section>
+
+  <!-- ================= STAGE 3 ================= -->
+  <section class="stage" id="stage3">
+    <div class="stage-head">
+      <div class="badge">🔴</div>
+      <div><span>المرحلة الثالثة</span><h2>تحدٍ</h2></div>
+    </div>
+
+    <div class="card">
+      <h3>المحاكاة: بناء الذرة</h3>
+      <div class="sim-frame-wrap">
+        <iframe src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html"
+                title="محاكاة بناء الذرة PhET" allow="fullscreen" loading="lazy"></iframe>
+      </div>
+      <h3>السيناريو</h3>
+      <p>اكتشف عالِم ذرة تحتوي على <b>8 بروتونات</b> و <b>10 نيوترونات</b>. استخدم المحاكاة أعلاه للتحقق من إجابتك.</p>
+
+      <div class="target-box">
+        <div class="target-chip p"><div class="n">8</div><small>بروتونات</small></div>
+        <div class="target-chip n"><div class="n">10</div><small>نيوترونات</small></div>
+      </div>
+
+      <div class="field">
+        <label for="q3a">ما هذه الذرة؟ (اسم العنصر)</label>
+        <input type="text" id="q3a" placeholder="اكتب اسم العنصر...">
+      </div>
+
+      <div class="field">
+        <label>هل هذه الذرة مستقرة؟</label>
+        <div class="mcq">
+          <label><input type="radio" name="q3b" value="stable"> نعم، هي نظير مستقر موجود في الطبيعة</label>
+          <label><input type="radio" name="q3b" value="unstable"> لا، هي غير مستقرة (مشعّة)</label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="checkQ3()">تحقق من إجابتي النهائية</button>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="card assistant-box">
+      <h3>💡 استعن بمساعدك الذكي فهيم</h3>
+      <p>إذا احتجت إلى مساعدة إضافية لفهم لماذا يمكن لعنصر واحد أن يملك أكثر من عدد للنيوترونات، انسخ هذا السؤال وأرسله إلى فهيم:</p>
+      <div class="prompt-copy" id="promptText">
+        "لدي ذرة فيها 8 بروتونات و10 نيوترونات. ساعدني أفهم: هل هذا نفس عنصر الأكسجين المعتاد؟ وما المقصود بمصطلح (نظير) Isotope؟"
+      </div>
+      <button class="btn secondary" onclick="copyPrompt()">📋 نسخ السؤال</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn secondary" onclick="goStage(2)">➡ السابق</button>
+      <button class="btn" onclick="finishLab()">🏁 إنهاء المختبر</button>
+    </div>
+
+    <div class="feedback" id="fbFinal"></div>
+  </section>
+
+</main>
+
+<footer>
+  صُمم بواسطة <span class="mark">مختبر فؤاد التعليمي</span> · Fouad EduLab © 2026
+</footer>
+
+<script>
+  // ---------- helpers ----------
+  const norm = s => (s||'').trim()
+    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/\s+/g,'').toLowerCase();
+
+  let xp = parseInt(localStorage.getItem('atomLabXP')||'0',10);
+  const stageDone = JSON.parse(localStorage.getItem('atomLabStages')||'{}');
+  updateXPDisplay();
+
+  function addXP(n){
+    xp += n;
+    localStorage.setItem('atomLabXP', xp);
+    updateXPDisplay();
+  }
+  function updateXPDisplay(){
+    document.getElementById('xpDisplay').textContent = xp + ' XP';
+  }
+  function markStageDone(i){
+    stageDone[i]=true;
+    localStorage.setItem('atomLabStages', JSON.stringify(stageDone));
+    document.querySelector('.shell-step[data-stage="'+i+'"]').classList.add('done');
+  }
+
+  function goStage(n){
+    document.querySelectorAll('.stage').forEach(s=>s.classList.remove('visible'));
+    document.getElementById('stage'+n).classList.add('visible');
+    document.querySelectorAll('.shell-step').forEach(s=>s.classList.remove('active'));
+    document.querySelector('.shell-step[data-stage="'+n+'"]').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('.shell-step').forEach(btn=>{
+    btn.addEventListener('click', ()=>goStage(btn.dataset.stage));
+  });
+
+  function showFb(id, ok, msg){
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = 'feedback show ' + (ok?'ok':'bad');
+  }
+
+  // ---------- STAGE 1 ----------
+  const carbonAccepted = ['كربون','الكربون','carbon','c'];
+  function checkQ1(){
+    const val = norm(document.getElementById('q1').value);
+    if(carbonAccepted.map(norm).includes(val)){
+      showFb('fb1', true, '✅ صحيح! العنصر هو الكربون (Carbon)، لأن عدد بروتوناته يساوي 6.');
+      document.getElementById('next1').disabled = false;
+      addXP(10); markStageDone(1);
+    } else {
+      showFb('fb1', false, '❌ ليست هذه الإجابة الصحيحة. تلميح: العدد الذري (عدد البروتونات) = 6. راجع الجدول الدوري.');
+    }
+  }
+
+  // ---------- STAGE 2 ----------
+  let q2bOK=false, q2cOK=false;
+  function checkQ2b(){
+    const sel = document.querySelector('input[name=q2b]:checked');
+    if(!sel){ showFb('fb2b', false, 'الرجاء اختيار إجابة أولاً.'); return; }
+    if(sel.value==='no'){
+      showFb('fb2b', true, '✅ صحيح! تغيير عدد النيوترونات لا يغيّر هوية العنصر، بل ينتج نظيرًا مختلفًا (كربون-14 هنا).');
+      q2bOK = true;
+    } else {
+      showFb('fb2b', false, '❌ فكّر مجددًا: العنصر يبقى كربونًا لأن عدد البروتونات (6) لم يتغيّر.');
+      q2bOK = false;
+    }
+    checkStage2Complete();
+  }
+  function checkQ2c(){
+    const sel = document.querySelector('input[name=q2c]:checked');
+    const why = document.getElementById('q2why').value.trim();
+    if(!sel){ showFb('fb2c', false, 'اختر إجابة أولاً.'); return; }
+    if(sel.value==='p' && why.length>3){
+      showFb('fb2c', true, '✅ ممتاز! البروتونات تحدد هوية العنصر لأن عددها (العدد الذري) هو ما يميّز كل عنصر عن غيره في الجدول الدوري.');
+      q2cOK = true;
+    } else if(sel.value!=='p'){
+      showFb('fb2c', false, '❌ ليست هذه الإجابة. عد إلى ما لاحظته في الخطوات السابقة: أيّ جسيم غيّر العنصر فعلًا عند تغييره؟');
+      q2cOK = false;
+    } else {
+      showFb('fb2c', false, 'أضف تفسيرًا أطول قليلًا لإجابتك.');
+      q2cOK = false;
+    }
+    checkStage2Complete();
+  }
+  function checkStage2Complete(){
+    if(q2bOK && q2cOK){
+      document.getElementById('next2').disabled = false;
+      addXP(15); markStageDone(2);
+    }
+  }
+
+  // ---------- STAGE 3 ----------
+  const oxygenAccepted = ['اكسجين','الاكسجين','oxygen','o'];
+  function checkQ3(){
+    const nameVal = norm(document.getElementById('q3a').value);
+    const stab = document.querySelector('input[name=q3b]:checked');
+    const nameOK = oxygenAccepted.map(norm).includes(nameVal);
+    if(!stab){ showFb('fb3', false, 'الرجاء اختيار إجابة حول الاستقرار أيضًا.'); return; }
+    if(nameOK && stab.value==='stable'){
+      showFb('fb3', true, '✅ رائع! هذه الذرة هي الأكسجين (8 بروتونات)، وبكتلة 18 فهي نظير مستقر يوجد في الطبيعة (أكسجين-18).');
+      addXP(20); markStageDone(3);
+    } else if(!nameOK){
+      showFb('fb3', false, '❌ راجع اسم العنصر: عدد البروتونات هو ما يحدد هوية العنصر، ابحث عن العنصر رقمه الذري 8.');
+    } else {
+      showFb('fb3', false, '❌ العنصر صحيح، لكن أعد التفكير في استقرار هذا النظير.');
+    }
+  }
+
+  function copyPrompt(){
+    const text = document.getElementById('promptText').textContent.trim();
+    navigator.clipboard.writeText(text).then(()=>{
+      const btn = event.target;
+      const old = btn.textContent;
+      btn.textContent = '✅ تم النسخ';
+      setTimeout(()=>btn.textContent = old, 1500);
+    });
+  }
+
+  function finishLab(){
+    const el = document.getElementById('fbFinal');
+    el.className = 'feedback show ok';
+    el.innerHTML = `🎉 أحسنت! أنهيت مختبر الذرة الافتراضي وحصلت على <b>${xp} XP</b>.
+      <span class="badge-earned">🏅 مستكشف الذرة</span>`;
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  // restore visited state
+  Object.keys(stageDone).forEach(i=>{
+    const step = document.querySelector('.shell-step[data-stage="'+i+'"]');
+    if(step) step.classList.add('done');
+  });
+  if(stageDone[1]) document.getElementById('next1').disabled=false;
+  if(stageDone[2]) document.getElementById('next2').disabled=false;
+</script>
+
+</body>
+</html>
